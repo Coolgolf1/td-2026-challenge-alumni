@@ -27,6 +27,7 @@ jobs:
     - name: Deploy to GKE
       run: |
         gcloud container clusters get-credentials $GKE_CLUSTER --zone $GKE_ZONE
+        kubectl apply -f k8s/app-config.yml
         kubectl apply -f k8s/frontend-pvc.yml
         kubectl apply -f k8s/frontend-deployment-pvc.yml
         kubectl apply -f k8s/frontend-service.yml
