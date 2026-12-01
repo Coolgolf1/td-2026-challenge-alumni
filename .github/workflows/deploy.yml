@@ -26,6 +26,9 @@ jobs:
         cluster_name: ${{ env.GKE_CLUSTER }}
         location: ${{ env.GKE_ZONE }}
         project_id: ${{ env.PROJECT_ID }}
+    - uses: "google-github-actions/setup-gcloud@v3"
+      with:
+        install_components: "gke-gcloud-auth-plugin"
 
     - name: Deploy to GKE
       run: |
